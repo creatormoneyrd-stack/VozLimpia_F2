@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>VozLimpia</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <button id="power" class="power" aria-label="Activar o desactivar filtro">
+      <svg viewBox="0 0 24 24" width="40" height="40"><path d="M12 2v10M6.3 5.3a8 8 0 1 0 11.4 0" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+    </button>
+    <div>
+      <div id="state" class="state">Filtro ACTIVADO</div>
+      <div id="sub" class="sub">Iniciando…</div>
+    </div>
+  </header>
+
+  <div id="alert" class="alert hidden">
+    <b>Falta el micrófono virtual</b>
+    <p>Necesario para usar VozLimpia en Zoom, Meet, Discord o WhatsApp.</p>
+    <button id="btnCable" class="btn">Instalar micrófono virtual</button>
+    <small>Descarga VB-Cable del sitio oficial, verifica su firma y pide permisos de administrador. Requiere reiniciar.</small>
+  </div>
+  <div id="err" class="err hidden"></div>
+
+  <section>
+    <label>Micrófono</label>
+    <select id="input"></select>
+  </section>
+
+  <section>
+    <label>Motor</label>
+    <div class="seg" id="engine">
+      <button data-v="0">Ligero<small>RNNoise · bajo consumo</small></button>
+      <button data-v="1">Calidad<small>DeepFilterNet · IA</small></button>
+    </div>
+  </section>
+
+  <section>
+    <label>Intensidad <span id="strengthV" class="val"></span></label>
+    <input type="range" id="strength" min="0" max="100" step="1">
+  </section>
+
+  <section class="card">
+    <div class="row">
+      <div><b>Solo mi voz</b><small>Silencia voces lejanas y sonidos bajos</small></div>
+      <label class="sw"><input type="checkbox" id="gate_on"><span></span></label>
+    </div>
+    <div class="meter"><div id="lvl"></div><div id="thr"></div></div>
+    <div class="row small"><span>Sensibilidad</span><span id="gateV" class="val"></span></div>
+    <input type="range" id="gate_db" min="-70" max="-20" step="1">
+    <small class="hint">Pon la marca justo debajo de tu voz normal: lo que quede por debajo se silencia.</small>
+  </section>
+
+  <section class="card">
+    <div class="row">
+      <div><b>Escucharme</b><small>Prueba en tus audífonos (usa audífonos, no bocinas)</small></div>
+      <label class="sw"><input type="checkbox" id="monitor"><span></span></label>
+    </div>
+    <div class="row">
+      <div><b>Iniciar con Windows</b><small>Arranca oculto junto al reloj</small></div>
+      <label class="sw"><input type="checkbox" id="autostart"><span></span></label>
+    </div>
+  </section>
+
+  <div class="howto">En tu app de llamadas elige como micrófono:<br><b>CABLE Output (VB-Audio Virtual Cable)</b></div>
+
+  <footer>
+    <span>CPU <b id="cpu">–</b></span>
+    <span>Latencia <b id="lat">–</b></span>
+    <span id="eng">–</span>
+  </footer>
+<script src="app.js"></script>
+</body>
+</html>
