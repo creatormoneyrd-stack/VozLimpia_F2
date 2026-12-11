@@ -21,13 +21,25 @@ jobs:
         with:
           workspaces: src-tauri
       - run: npm install
-      - name: Compilar y publicar instalador
+
+      - name: Apuntar actualizaciones a este repositorio
+        shell: pwsh
+        run: |
+          $u = "https://github.com/${{ github.repository }}/releases/latest/download/latest.json"
+          @{ plugins = @{ updater = @{ endpoints = @($u) } } } | ConvertTo-Json -Depth 5 | Set-Content ci-updater.json -Encoding utf8NoBOM
+          Get-Content ci-updater.json
+
+      - name: Compilar, firmar y publicar
         uses: tauri-apps/tauri-action@v0
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
+          TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD }}
         with:
+          args: --config ci-updater.json
           tagName: v__VERSION__
           releaseName: VozLimpia v__VERSION__
-          releaseBody: Descarga el archivo *_x64-setup.exe y ejecútalo.
+          releaseBody: Descarga el archivo *_x64-setup.exe y ejecútalo. Las PCs con VozLimpia instalado se actualizan solas.
           releaseDraft: false
           prerelease: false
+          includeUpdaterJson: true
