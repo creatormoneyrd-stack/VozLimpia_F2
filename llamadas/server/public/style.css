@@ -1,0 +1,33 @@
+:root{--bg:#0f1115;--card:#171a21;--line:#262b36;--tx:#e8eaf0;--mut:#8b93a5;--ok:#10b981;--off:#4b5263;--bad:#ef4444;--wa:#25d366}
+*{box-sizing:border-box;margin:0}
+html,body{background:var(--bg);color:var(--tx);font:15px/1.45 system-ui,"Segoe UI",Roboto,sans-serif}
+main{max-width:440px;margin:0 auto;padding:20px 18px calc(24px + env(safe-area-inset-bottom))}
+header{display:flex;gap:10px;align-items:center;margin-bottom:28px}
+header img{border-radius:9px}
+header small{display:block;color:var(--mut);font-size:12.5px}
+button{font:inherit;border:0;border-radius:10px;padding:12px 14px;background:var(--line);color:var(--tx);cursor:pointer;font-weight:600}
+button:disabled{opacity:.5}
+.big{width:100%;padding:18px;font-size:17px;background:var(--ok);color:#fff}
+.or{text-align:center;color:var(--mut);font-size:13px;margin:18px 0 10px}
+.row{display:flex;gap:8px}
+.row>*{flex:1}
+input{font:inherit;background:var(--card);border:1px solid var(--line);color:var(--tx);border-radius:10px;padding:12px;letter-spacing:.05em;min-width:0}
+.hint{color:var(--mut);font-size:12.5px;margin-top:22px}
+.status{text-align:center;font-size:18px;font-weight:600}
+.timer{text-align:center;color:var(--mut);font-variant-numeric:tabular-nums;margin:4px 0 18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:18px}
+.card small{color:var(--mut)}
+.link{background:#0b0d11;border-radius:8px;padding:9px 10px;margin:8px 0 10px;font-size:13px;word-break:break-all;user-select:all}
+.wa{background:var(--wa);color:#04210f}
+.meter{height:10px;background:#0b0d11;border-radius:5px;overflow:hidden}
+#lvl{height:100%;width:0;background:var(--ok);transition:width .08s}
+.meterlbl{display:flex;justify-content:space-between;color:var(--mut);font-size:12px;margin:6px 0 20px}
+.controls{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+.ctl{padding:16px 6px;font-size:14px}
+.ctl[aria-pressed=true].muted{background:var(--bad)}
+.ctl.on{background:rgba(16,185,129,.18);color:var(--ok)}
+.hang{background:var(--bad);color:#fff}
+.net{text-align:center;color:var(--mut);font-size:12px;margin-top:14px;min-height:1em}
+.unlock{width:100%;margin-top:14px;background:var(--ok);color:#fff}
+.err{margin-top:18px;background:rgba(239,68,68,.12);border:1px solid var(--bad);border-radius:10px;padding:10px 12px;font-size:13.5px}
+[hidden]{display:none!important}
