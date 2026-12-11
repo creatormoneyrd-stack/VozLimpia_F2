@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f1115">
+<title>VozLimpia · Llamadas</title>
+<link rel="icon" href="/icon.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<main>
+  <header>
+    <img src="/icon.png" alt="" width="36" height="36">
+    <div><b>VozLimpia</b><small>Llamadas sin ruido</small></div>
+  </header>
+
+  <!-- Inicio -->
+  <section id="home">
+    <button id="btnNew" class="big">Nueva llamada</button>
+    <div class="or">o únete con un código</div>
+    <form id="joinForm" class="row">
+      <input id="code" placeholder="abcd-efgh-jkmn" autocomplete="off" spellcheck="false" maxlength="14">
+      <button type="submit">Unirse</button>
+    </form>
+    <p class="hint">El audio va cifrado directamente entre los dos dispositivos. Se elimina el ruido de fondo antes de enviarlo.</p>
+  </section>
+
+  <!-- Llamada -->
+  <section id="call" hidden>
+    <div id="status" class="status">Preparando…</div>
+    <div id="timer" class="timer">00:00</div>
+
+    <div id="invite" class="card">
+      <small>Comparte este enlace con la otra persona:</small>
+      <div class="link"><span id="link"></span></div>
+      <div class="row">
+        <button id="btnWa" class="wa">Enviar por WhatsApp</button>
+        <button id="btnCopy">Copiar</button>
+      </div>
+    </div>
+
+    <div class="meter"><div id="lvl"></div></div>
+    <div class="meterlbl"><span>Tu micrófono</span><span id="vad"></span></div>
+
+    <div class="controls">
+      <button id="btnMute" class="ctl" aria-pressed="false">Silenciar</button>
+      <button id="btnFilter" class="ctl on" aria-pressed="true">Filtro: ON</button>
+      <button id="btnHang" class="ctl hang">Colgar</button>
+    </div>
+    <div id="net" class="net"></div>
+    <button id="btnUnlock" class="unlock" hidden>Toca para activar el audio</button>
+  </section>
+
+  <div id="err" class="err" hidden></div>
+</main>
+<audio id="remote" autoplay playsinline></audio>
+<script src="/app.js"></script>
+</body>
+</html>

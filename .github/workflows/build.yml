@@ -3,6 +3,10 @@ name: Compilar VozLimpia (Windows)
 on:
   push:
     branches: [main]
+    paths-ignore:
+      - "android/**"
+      - "llamadas/**"
+      - "**.md"
   workflow_dispatch:
 
 permissions:
