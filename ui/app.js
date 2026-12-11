@@ -72,6 +72,28 @@ async function init() {
     }
   };
 
+  $('ver').textContent = 'v' + await invoke('app_version');
+  const showUpd = (u) => {
+    if (!u.available) return;
+    $('updV').textContent = u.available;
+    $('upd').classList.remove('hidden');
+  };
+  await listen('update', (e) => showUpd(e.payload));
+  $('chk').onclick = async (ev) => {
+    ev.preventDefault();
+    $('chk').textContent = 'Buscando…';
+    try {
+      const u = await invoke('check_update');
+      $('chk').textContent = u.available ? 'Hay actualización' : 'Estás al día';
+      showUpd(u);
+    } catch (e) { $('chk').textContent = 'Buscar actualizaciones'; showErr('Actualización: ' + e); }
+  };
+  $('btnUpd').onclick = async () => {
+    $('btnUpd').disabled = true; $('btnUpd').textContent = 'Instalando…';
+    try { await invoke('install_update'); }
+    catch (e) { $('btnUpd').disabled = false; $('btnUpd').textContent = 'Actualizar'; showErr('Actualización: ' + e); }
+  };
+
   await listen('config', (e) => { cfg = e.payload; render(); });
   await listen('meter', (e) => {
     const m = e.payload;

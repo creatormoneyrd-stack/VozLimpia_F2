@@ -1,0 +1,75 @@
+name: Compilar VozLimpia (Android)
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "android/**"
+      - "src-tauri/src/engine.rs"
+      - ".github/workflows/android.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: aarch64-linux-android
+
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: android/rust
+
+      - name: Instalar cargo-ndk
+        run: cargo install cargo-ndk --locked
+
+      - name: Compilar motor (Rust -> .so)
+        working-directory: android/rust
+        run: |
+          export ANDROID_NDK_HOME=$ANDROID_NDK_LATEST_HOME
+          cargo ndk -t arm64-v8a -P 26 -o ../app/src/main/jniLibs build --release
+          ls -la ../app/src/main/jniLibs/arm64-v8a
+
+      - name: Clave de firma
+        env:
+          KS_B64: ${{ secrets.ANDROID_KEYSTORE_B64 }}
+        run: |
+          if [ -n "$KS_B64" ]; then
+            echo "$KS_B64" | base64 -d > $RUNNER_TEMP/vozlimpia.jks
+            echo "KEYSTORE_FILE=$RUNNER_TEMP/vozlimpia.jks" >> $GITHUB_ENV
+          else
+            echo "::warning::Sin ANDROID_KEYSTORE_B64: APK firmada con clave temporal (no actualizable)"
+          fi
+
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.9"
+
+      - name: Compilar APK
+        working-directory: android
+        env:
+          KEYSTORE_PASS: ${{ secrets.ANDROID_KEYSTORE_PASS }}
+          VERSION_CODE: ${{ github.run_number }}
+        run: |
+          gradle assembleRelease --no-daemon
+          cp app/build/outputs/apk/release/app-release.apk $RUNNER_TEMP/VozLimpia-android.apk
+
+      - name: Publicar en Releases (android-latest)
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: android-latest
+          name: VozLimpia Android (build ${{ github.run_number }})
+          body: Descarga VozLimpia-android.apk en el celular e instálalo.
+          files: ${{ runner.temp }}/VozLimpia-android.apk
+          make_latest: "false"

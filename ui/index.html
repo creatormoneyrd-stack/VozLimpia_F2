@@ -22,6 +22,10 @@
     <button id="btnCable" class="btn">Instalar micrófono virtual</button>
     <small>Descarga VB-Cable del sitio oficial, verifica su firma y pide permisos de administrador. Requiere reiniciar.</small>
   </div>
+  <div id="upd" class="upd hidden">
+    <div><b>Actualización disponible: v<span id="updV"></span></b><small>Se instala en segundos y la app se reinicia. Evita hacerlo en plena llamada.</small></div>
+    <button id="btnUpd" class="btn ok">Actualizar</button>
+  </div>
   <div id="err" class="err hidden"></div>
 
   <section>
@@ -71,6 +75,7 @@
     <span>Latencia <b id="lat">–</b></span>
     <span id="eng">–</span>
   </footer>
+  <div class="ver"><span id="ver"></span> · <a href="#" id="chk">Buscar actualizaciones</a></div>
 <script src="app.js"></script>
 </body>
 </html>
